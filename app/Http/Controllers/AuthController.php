@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 
@@ -35,10 +36,12 @@ class AuthController extends Controller
             'email' => ['required', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', Password::min(8), 'max:72'],
             'sebagai_guru' => ['boolean'],
+            'prodi' => ['exclude_if:sebagai_guru,1', 'required', Rule::in(array_keys(User::PRODI))],
+            'kelas' => ['exclude_if:sebagai_guru,1', 'required', Rule::in(User::KELAS)],
             'kode_guru' => ['required_if_accepted:sebagai_guru', 'nullable', 'string', 'max:32'],
         ]);
 
-        $user = new User(Arr::only($data, ['name', 'email', 'password']));
+        $user = new User(Arr::only($data, ['name', 'email', 'password', 'prodi', 'kelas']));
         if ($request->boolean('sebagai_guru')) {
             // Kode salah berarti pendaftaran ditolak, bukan diam-diam menjadi siswa.
             $code = TeacherAccessCode::where('code', trim($data['kode_guru']))->where('active', true)->first()

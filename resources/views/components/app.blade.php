@@ -40,6 +40,7 @@
             <details class="account">
                 <summary>{{ Str::limit($user->name, 18) }}</summary>
                 <div>
+                    @if ($user->prodi)<span>Kelas {{ $user->kelas }} {{ $user->prodi }}</span>@endif
                     <a href="{{ route('password') }}">Ganti password</a>
                     <form method="post" action="{{ route('keluar') }}">@csrf<button class="link">Keluar</button></form>
                 </div>

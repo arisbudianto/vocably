@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 class AuthTest extends TestCase
 {
-    private array $form = ['name' => 'Siti', 'email' => 'Siti@Example.test', 'password' => 'rahasia-123'];
+    private array $form = ['name' => 'Siti', 'email' => 'Siti@Example.test', 'password' => 'rahasia-123', 'prodi' => 'AKL', 'kelas' => 'XI'];
 
     public function test_pendaftar_menjadi_siswa_walau_mengirim_role(): void
     {
@@ -30,6 +30,20 @@ class AuthTest extends TestCase
         $this->post('/daftar', $this->form + ['sebagai_guru' => '1', 'kode_guru' => 'k7Rq2mXf'])->assertRedirect('/');
         $this->assertTrue(User::sole()->isTeacher());
         $this->assertNotNull(User::sole()->teacher_access_code_id);
+        // Prodi dan kelas hanya untuk siswa.
+        $this->assertNull(User::sole()->prodi);
+    }
+
+    public function test_siswa_wajib_memilih_prodi_dan_kelas(): void
+    {
+        $this->get('/daftar')->assertOk()->assertSee('TJKT: Teknik Jaringan Komputer dan Telekomunikasi');
+        foreach (['', 'RPL'] as $prodi) {
+            $this->post('/daftar', ['prodi' => $prodi, 'kelas' => 'XIII'] + $this->form)->assertSessionHasErrors(['prodi', 'kelas']);
+        }
+        $this->assertSame(0, User::count());
+        $this->post('/daftar', $this->form)->assertRedirect('/');
+        $this->assertSame(['AKL', 'XI'], [User::sole()->prodi, User::sole()->kelas]);
+        $this->get('/belajar')->assertSee('Kelas XI AKL');
     }
 
     public function test_tebakan_kode_guru_dibatasi(): void
