@@ -13,7 +13,7 @@
         request()->routeIs('guru.kosakata*') => 'guru.kosakata',
         request()->routeIs('guru.tes*') => 'guru.tes',
         request()->routeIs('guru.*') => 'guru.target',
-        request()->routeIs('password') => null,
+        request()->routeIs('password', 'profil') => null,
         default => 'siswa.dashboard',
     };
 @endphp
@@ -46,6 +46,7 @@
                 <summary>{{ Str::limit($user->name, 18) }}</summary>
                 <div>
                     @if ($user->prodi)<span>Kelas {{ $user->kelas }} {{ $user->prodi }}</span>@endif
+                    @unless ($user->isTeacher())<a href="{{ route('profil') }}">Edit profil</a>@endunless
                     <a href="{{ route('password') }}">Ganti password</a>
                     <form method="post" action="{{ route('keluar') }}">@csrf<button class="link">Keluar</button></form>
                 </div>
