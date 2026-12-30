@@ -65,4 +65,11 @@ class AuthTest extends TestCase
         $this->actingAs($this->student())->get('/guru/kosakata')->assertForbidden();
         $this->actingAs($this->teacher())->get('/belajar')->assertForbidden();
     }
+
+    public function test_http_dialihkan_ke_https_di_produksi(): void
+    {
+        config(['session.secure' => true]);
+        $this->get('http://localhost/masuk?a=1')->assertStatus(301)->assertRedirect('https://localhost/masuk?a=1');
+        $this->get('https://localhost/masuk')->assertOk();
+    }
 }

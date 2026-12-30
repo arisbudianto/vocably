@@ -30,3 +30,7 @@ Thumbs.db
 /*firebase*.json
 /vocably-export*.json
 /composer.phar
+
+# Dibuat cPanel di server.
+/public/.user.ini
+/public/php.ini
