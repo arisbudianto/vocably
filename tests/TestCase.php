@@ -2,8 +2,10 @@
 
 namespace Tests;
 
+use App\Models\TestAttempt;
 use App\Models\User;
 use App\Models\VocabWord;
+use App\Support\TestInstrument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Http\Client\Factory;
@@ -23,7 +25,15 @@ abstract class TestCase extends BaseTestCase
 
     protected function student(): User
     {
-        return User::factory()->create();
+        return $this->finishTest(User::factory()->create());
+    }
+
+    protected function finishTest(User $user, string $stage = 'pre'): User
+    {
+        (new TestAttempt)->forceFill(['user_id' => $user->id, 'stage' => $stage, 'instrument_version' => 'v2', 'band' => 'A2',
+            'items' => TestInstrument::shuffled('A2'), 'answers' => [], 'started_at' => now(), 'completed_at' => now()])->save();
+
+        return $user;
     }
 
     protected function teacher(): User

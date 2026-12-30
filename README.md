@@ -4,7 +4,11 @@ Aplikasi belajar kosakata bahasa Inggris lewat cerita, untuk vocably.speakverse.
 
 Siswa memilih kata, membaca cerita buatan AI, mengerjakan cloze test, lalu menulis bersama AI (Co-Write). Kata menjadi Mastered kalau dijawab benar di cloze test dan dipakai sendiri di Co-Write tanpa saran. Guru menentukan target kata dan mengelola kosakata.
 
-Belum ada di tahap ini: placement test, pre-test dan post-test, treatment, dan panel peneliti.
+Siswa wajib menyelesaikan pre-test sebelum belajar. Guru memilih level soal (A2, B1, B2, C1) dan membuka post-test per prodi dan kelas di menu Tes, lalu mengunduh jawaban sebagai CSV. Pre-test dan post-test seorang siswa memakai 20 butir yang sama dengan urutan berbeda.
+
+Bank soal ada di `database/data/instrumen_tes_v2.json`, disalin utuh dari instrumen peneliti. Isinya tidak boleh diubah atau diparafrasekan. Kunci jawaban tidak ada di repo dan tidak boleh dimasukkan, jadi penskoran dilakukan peneliti dari CSV.
+
+Belum ada di tahap ini: placement test, treatment 4 sesi, dan panel peneliti.
 
 ## Menjalankan di komputer sendiri
 

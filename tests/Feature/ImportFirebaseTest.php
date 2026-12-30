@@ -55,6 +55,7 @@ class ImportFirebaseTest extends TestCase
         $line = collect(file($files[0], FILE_IGNORE_NEW_LINES))->first(fn ($row) => str_contains($row, 'siti@'));
         $this->post('/masuk', ['email' => 'siti@example.test', 'password' => str_getcsv($line, escape: '')[2]]);
         $this->assertAuthenticatedAs($student);
+        $this->finishTest($student);
         $this->get("/riwayat/sesi/$session->id")->assertOk()->assertSee('liburan');
         $this->get("/belajar/$session->id")->assertOk();
 

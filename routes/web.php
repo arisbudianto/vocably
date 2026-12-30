@@ -2,11 +2,14 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\Guru\ClassTestController;
 use App\Http\Controllers\Guru\TargetWordController;
 use App\Http\Controllers\Guru\VocabularyController;
 use App\Http\Controllers\LearningController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\TestController;
 use App\Http\Controllers\WordController;
+use App\Models\TestAttempt;
 use App\Models\VocabWord;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -23,9 +26,21 @@ Route::middleware('auth')->group(function () {
     Route::post('keluar', [AuthController::class, 'logout'])->name('keluar');
     Route::view('password', 'auth.password')->name('password');
     Route::post('password', [AuthController::class, 'updatePassword'])->middleware('throttle:10,1');
-    Route::get('kata/{word}', [WordController::class, 'show'])->name('kata.show');
+    Route::get('kata/{word}', [WordController::class, 'show'])->middleware('tes')->name('kata.show');
 
-    Route::middleware('role:siswa')->group(function () {
+    Route::middleware('role:siswa')->prefix('tes')->name('tes.')->group(function () {
+        Route::post('kelas', [TestController::class, 'saveClass'])->name('kelas');
+        Route::prefix('{stage}')->whereIn('stage', array_keys(TestAttempt::TITLES))->group(function () {
+            Route::get('/', [TestController::class, 'show'])->name('show');
+            Route::post('/', [TestController::class, 'start'])->name('mulai');
+            Route::get('soal/{number}', [TestController::class, 'question'])->whereNumber('number')->name('soal');
+            Route::post('soal/{number}', [TestController::class, 'answer'])->whereNumber('number');
+            Route::get('periksa', [TestController::class, 'review'])->name('periksa');
+            Route::post('selesai', [TestController::class, 'complete'])->name('selesai');
+        });
+    });
+
+    Route::middleware(['role:siswa', 'tes'])->group(function () {
         Route::get('belajar', [StudentController::class, 'dashboard'])->name('siswa.dashboard');
         Route::get('target', [StudentController::class, 'targets'])->name('siswa.target');
         Route::get('level/{level}', [StudentController::class, 'browse'])->whereIn('level', VocabWord::LEVELS)->name('siswa.jelajah');
@@ -52,6 +67,10 @@ Route::middleware('auth')->group(function () {
         Route::get('target/cari', [TargetWordController::class, 'search'])->name('target.cari');
         Route::post('target', [TargetWordController::class, 'store'])->name('target.simpan');
         Route::post('target/{set}/hentikan', [TargetWordController::class, 'stop'])->name('target.hentikan');
+
+        Route::get('tes', [ClassTestController::class, 'index'])->name('tes');
+        Route::get('tes/unduh', [ClassTestController::class, 'download'])->name('tes.unduh');
+        Route::put('tes/{prodi}/{kelas}', [ClassTestController::class, 'update'])->name('tes.atur');
 
         Route::get('kosakata', [VocabularyController::class, 'index'])->name('kosakata');
         Route::get('kosakata/baru', [VocabularyController::class, 'create'])->name('kosakata.baru');

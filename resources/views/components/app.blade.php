@@ -3,12 +3,15 @@
     $user = auth()->user();
     $links = match (true) {
         $user === null => [],
-        $user->isTeacher() => ['guru.target' => 'Target Kata', 'guru.kosakata' => 'Kosakata'],
+        $user->isTeacher() => ['guru.target' => 'Target Kata', 'guru.kosakata' => 'Kosakata', 'guru.tes' => 'Tes'],
         default => ['siswa.dashboard' => 'Belajar', 'riwayat' => 'Riwayat'],
     };
+    // Selama tes, menu lain disembunyikan karena memang belum bisa dibuka.
+    $inTest = request()->routeIs('tes.*');
     $activeLink = match (true) {
         request()->routeIs('riwayat*') => 'riwayat',
         request()->routeIs('guru.kosakata*') => 'guru.kosakata',
+        request()->routeIs('guru.tes*') => 'guru.tes',
         request()->routeIs('guru.*') => 'guru.target',
         request()->routeIs('password') => null,
         default => 'siswa.dashboard',
@@ -32,11 +35,13 @@
     <div class="cover-bar">
         <a class="brand" href="{{ route('beranda') }}">Vocably</a>
         @if ($links)
+            @unless ($inTest)
             <nav aria-label="Navigasi utama">
                 @foreach ($links as $route => $label)
                     <a href="{{ route($route) }}" @if ($activeLink === $route) aria-current="page" @endif>{{ $label }}</a>
                 @endforeach
             </nav>
+            @endunless
             <details class="account">
                 <summary>{{ Str::limit($user->name, 18) }}</summary>
                 <div>

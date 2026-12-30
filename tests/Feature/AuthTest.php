@@ -43,7 +43,7 @@ class AuthTest extends TestCase
         $this->assertSame(0, User::count());
         $this->post('/daftar', $this->form)->assertRedirect('/');
         $this->assertSame(['AKL', 'XI'], [User::sole()->prodi, User::sole()->kelas]);
-        $this->get('/belajar')->assertSee('Kelas XI AKL');
+        $this->get('/tes/pre')->assertSee('Kelas XI AKL');
     }
 
     public function test_tebakan_kode_guru_dibatasi(): void
@@ -58,7 +58,7 @@ class AuthTest extends TestCase
 
     public function test_masuk_dan_ganti_password(): void
     {
-        $user = User::factory()->create(['email' => 'siti@example.test', 'password' => 'rahasia-123']);
+        $user = $this->finishTest(User::factory()->create(['email' => 'siti@example.test', 'password' => 'rahasia-123']));
         $this->post('/masuk', ['email' => 'siti@example.test', 'password' => 'salah'])->assertSessionHasErrors('email');
         $this->assertGuest();
         $this->post('/masuk', ['email' => 'SITI@example.test', 'password' => 'rahasia-123'])->assertRedirect('/');
