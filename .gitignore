@@ -29,3 +29,4 @@ Thumbs.db
 # Ekspor Firebase berisi data pribadi.
 /*firebase*.json
 /vocably-export*.json
+/composer.phar

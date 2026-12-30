@@ -32,14 +32,15 @@ Tes memakai database MariaDB terpisah bernama `vocably_test`:
 
 File ekspor dibuat dengan `tools/firebase-export/export_vocably.js`. Password Firebase tidak ikut diekspor, jadi impor membuat password sementara dan menyimpannya di `storage/app/private/`. Bagikan ke pemilik akun lalu hapus file itu. File ekspor berisi data pribadi: jangan masukkan ke repo.
 
-## Memasang di server
+## Memasang di server cPanel
 
-1. Arahkan document root domain ke folder `public/`, bukan ke folder repo.
-2. Jalankan `composer install --no-dev --optimize-autoloader`.
-3. Buat `.env` di server. Untuk produksi: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://vocably.speakverse.id`, `SESSION_SECURE_COOKIE=true`, `LOG_LEVEL=warning`.
-4. Jalankan `php artisan key:generate`, `php artisan migrate --seed --force`, lalu `php artisan optimize`.
+1. Buat database MariaDB dan user-nya di cPanel, lalu beri user itu semua izin ke database tersebut.
+2. Di Terminal cPanel, clone repo ke luar `public_html`, masuk ke foldernya, lalu jalankan `bash deploy/pasang.sh`. Skrip meminta data database dan kunci API, lalu mengisi tabel.
+3. Arahkan document root domain ke folder `public/`, bukan ke folder repo, dan pilih PHP 8.4 untuk domain itu.
 
-Untuk pembaruan berikutnya, ulangi langkah 2, lalu `php artisan migrate --force` dan `php artisan optimize`.
+Untuk pembaruan: `git pull`, lalu `bash deploy/pasang.sh`. File `.env` yang sudah ada tidak diubah.
+
+Kalau langkah database gagal setelah `.env` dibuat, perbaiki `.env`, lalu jalankan `bash deploy/pasang.sh --isi-kata`.
 
 ## legacy-worker
 
