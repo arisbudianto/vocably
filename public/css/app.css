@@ -34,7 +34,7 @@ small { font-size: 13px; color: var(--muted); }
 .cover nav a[aria-current] { color: #fff; border-color: var(--marker); }
 .account { margin-left: auto; position: relative; }
 .account summary { cursor: pointer; padding: 10px 0; color: #c6cae6; }
-.account > div { position: absolute; right: 0; z-index: 5; width: 180px; padding: 12px 16px; display: grid; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.account > div { position: absolute; right: 0; z-index: 5; width: 180px; padding: 12px 16px; display: grid; gap: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; }
 @media (min-width: 640px) {
     .cover nav { order: 0; flex-basis: auto; }
     .cover nav a { padding: 16px; }
@@ -82,6 +82,7 @@ input[type=checkbox] { width: 20px; height: 20px; flex: none; accent-color: var(
 .row .field { flex: 1 1 130px; }
 .row .grow { flex: 3 1 200px; }
 fieldset { border: 0; margin: 0; padding: 0; }
+#data-siswa { display: grid; gap: 12px; }
 legend { font-weight: 700; padding: 0; }
 .options { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); column-gap: 12px; }
 .search { display: flex; gap: 8px; }

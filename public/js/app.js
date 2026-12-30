@@ -28,7 +28,12 @@
     window.addEventListener('pageshow', (event) => { if (event.persisted) location.reload(); });
 
     const teacherToggle = $('[data-toggle]');
-    teacherToggle?.addEventListener('change', () => { document.getElementById(teacherToggle.dataset.toggle).hidden = !teacherToggle.checked; });
+    teacherToggle?.addEventListener('change', () => { 
+        document.getElementById(teacherToggle.dataset.toggle).hidden = !teacherToggle.checked;
+        // Isian siswa ikut dimatikan supaya tidak wajib diisi oleh guru.
+        const student = document.getElementById('data-siswa');
+        student.hidden = student.disabled = teacherToggle.checked;
+    });
 
     // ---------- Keranjang ----------
     document.addEventListener('submit', async (event) => {

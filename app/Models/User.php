@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 // role sengaja tidak fillable: hanya diisi saat pendaftaran.
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'prodi', 'kelas'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -21,7 +21,17 @@ class User extends Authenticatable
 
     public const GURU = 'guru';
 
-    protected $attributes = ['role' => self::SISWA];
+    /** Prodi di SMK N 1 Sukoharjo. Kuncinya disimpan di database, jadi jangan diganti. */
+    public const PRODI = [
+        'AKL' => 'AKL: Akuntansi dan Keuangan Lembaga',
+        'MPLB' => 'MPLB: Manajemen Perkantoran dan Layanan Bisnis',
+        'PM' => 'PM: Pemasaran',
+        'TJKT' => 'TJKT: Teknik Jaringan Komputer dan Telekomunikasi',
+    ];
+
+    public const KELAS = ['X', 'XI', 'XII'];
+
+    protected $attributes = ['role' => self::SISWA, 'prodi' => null, 'kelas' => null];
 
     protected function casts(): array
     {
