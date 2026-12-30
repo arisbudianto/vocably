@@ -6,6 +6,7 @@ use App\Http\Controllers\Guru\ClassTestController;
 use App\Http\Controllers\Guru\TargetWordController;
 use App\Http\Controllers\Guru\VocabularyController;
 use App\Http\Controllers\LearningController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\WordController;
@@ -27,6 +28,12 @@ Route::middleware('auth')->group(function () {
     Route::view('password', 'auth.password')->name('password');
     Route::post('password', [AuthController::class, 'updatePassword'])->middleware('throttle:10,1');
     Route::get('kata/{word}', [WordController::class, 'show'])->middleware('tes')->name('kata.show');
+
+    // Di luar middleware tes: siswa yang salah memilih kelas harus bisa membetulkannya sebelum pre-test.
+    Route::middleware('role:siswa')->group(function () {
+        Route::get('profil', [ProfileController::class, 'edit'])->name('profil');
+        Route::put('profil', [ProfileController::class, 'update'])->middleware('throttle:10,1');
+    });
 
     Route::middleware('role:siswa')->prefix('tes')->name('tes.')->group(function () {
         Route::post('kelas', [TestController::class, 'saveClass'])->name('kelas');
